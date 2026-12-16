@@ -134,14 +134,16 @@
 
 ;; -------------------- Typst -----------------------
 
-(straight-use-package
- '(typst-ts-mode :host nil :repo "https://codeberg.org/meow_king/typst-ts-mode.git"))
-(my/eglot-add-server 'typst-ts-mode '("tinymist" "lsp"))
+(straight-use-package 'typst-ts-mode)
 (add-to-list 'treesit-language-source-alist
              '(typst "https://github.com/uben0/tree-sitter-typst"))
+
 (add-to-list 'auto-mode-alist '("\\.typ\\'" . typst-ts-mode))
+(my/eglot-add-server 'typst-ts-mode '("tinymist" "lsp"))
+
 (with-eval-after-load 'typst-ts-mode
   (setq typst-ts-mode-indent-offset 2))
+
 
 ;; -------------------- OCaml -----------------------
 
