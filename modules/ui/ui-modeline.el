@@ -39,10 +39,8 @@
           (if (bound-and-true-p eglot--managed-mode) 'ml/vc 'ml/dim)))
 
 (defun ml/vc ()
-  (when-let* ((file buffer-file-name)
-              (backend (vc-backend file))
-              (branch (substring-no-properties vc-mode 5)))
-    (ml/seg (concat " " branch) 'ml/vc)))
+  (when vc-mode
+    (ml/seg (concat " " (substring-no-properties vc-mode 5)) 'ml/vc)))
 
 (defun ml/position () (ml/seg "%l:%c" 'ml/dim))
 
