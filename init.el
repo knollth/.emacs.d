@@ -30,6 +30,7 @@
 (require 'setup-meow)
 (require 'completion)
 (require 'setup-magit)
+(require 'setup-project)
 (require 'languages)
 
 ;; UI
