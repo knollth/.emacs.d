@@ -35,12 +35,14 @@
 
 ;; ================ Keybindings (autoloaded, load on first press) ================
 
-(keymap-global-set "C-c l"   #'org-latex-preview)
 (keymap-global-set "C-c n j" #'denote-journal-new-or-existing-entry)
 (keymap-global-set "C-c n i" #'denote-roam-insert-or-create-node)
 (keymap-global-set "C-c n o" #'denote-roam-find-or-create-node)
 (keymap-global-set "C-c n u" #'denote-roam-dired-unlinked)
 
+; ---- Build with tectonic (C-c C-e l p) ----
+; Add to your init file. Tectonic runs bibtex and reruns as needed by itself:
+;   (setq org-latex-pdf-process '("tectonic -X compile --outdir=%o %f"))
 
 ;; ================ Helpers ================
 
@@ -66,32 +68,7 @@ paste with \\[yank-media] (C-c n p) instead."
 
 ;; ================ Install (no loading) ================
 
-(straight-use-package
- `(org
-   :fork (:host nil
-		:repo "https://git.tecosaur.net/tec/org-mode.git"
-		:branch "dev"
-		:remote "tecosaur")
-   :files (:defaults "etc")
-   :build t
-   :pre-build
-   (with-temp-file "org-version.el"
-     (require 'lisp-mnt)
-     (let ((version
-            (with-temp-buffer
-              (insert-file-contents "lisp/org.el")
-              (lm-header "version")))
-           (git-version
-            (string-trim
-             (with-temp-buffer
-               (call-process "git" nil t nil "rev-parse" "--short" "HEAD")
-               (buffer-string)))))
-       (insert
-        (format "(defun org-release () \"The release version of Org.\" %S)\n" version)
-        (format "(defun org-git-version () \"The truncate git commit hash of Org mode.\" %S)\n" git-version)
-        "(provide 'org-version)\n")))
-   :pin nil))
-
+(straight-use-package 'org)
 (straight-use-package 'denote)
 (straight-use-package 'denote-journal)
 (straight-use-package 'org-roam)
@@ -127,31 +104,25 @@ paste with \\[yank-media] (C-c n p) instead."
 
 (with-eval-after-load 'org
   (require 'ox-md)
-
-  ;; babel artifacts & pasted images -> notes/assets/ (non-org files:
-  ;; invisible to the roam graph and to C-c n u)
   (setopt org-babel-load-languages '((emacs-lisp . t)
 				     (shell . t)
 				     (dot . t))
           org-confirm-babel-evaluate nil
-          ;; per-note curated files (C-c C-a): id-hashed dirs in notes/
           org-attach-id-dir my/attachments-dir
-          ;; pasted/dropped images (C-c n p) land in assets/, absolute links
           org-yank-image-save-method my/assets-dir)
 
-  ;; paste an image from the clipboard into the current note
   (keymap-set org-mode-map "C-c n p" #'yank-media)
 
-  ;; live LaTeX preview in org buffers (math/engineering notes)
   (setopt org-latex-preview-mode-display-live t
           org-latex-preview-mode-update-delay 0.3
           org-latex-preview-process-precompile t
           org-latex-preview-numbered t
+          org-latex-pdf-process '("tectonic -X compile --outdir=%o %f")
           org-latex-preview-appearance-options
-          '(:foreground default
-                        :background default
-                        :zoom 1.4
-                        :html-scale 1.0))
+	  '(:foreground default
+			:background default
+			:zoom 1.4
+			:html-scale 1.0))
   (add-hook 'org-mode-hook #'org-latex-preview-mode))
 
 
