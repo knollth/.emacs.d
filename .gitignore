@@ -3,7 +3,8 @@
 org-roam.db
 
 games/
-projects 
+projects
+projects.eld
 
 ### Emacs runtime noise ###
 auto-save-list/
