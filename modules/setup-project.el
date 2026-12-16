@@ -6,12 +6,12 @@
 ;; and the switch menu.
 
 (with-eval-after-load 'project
-  (keymap-set project-prefix-map "g" #'consult-ripgrep)        ; was project-find-regexp
+  (keymap-set project-prefix-map "g" #'consult-git-grep)       ; was project-find-regexp
   (keymap-set project-prefix-map "b" #'consult-project-buffer) ; was project-switch-to-buffer
   (keymap-set project-prefix-map "m" #'magit-project-status)
   (setopt project-switch-commands
           '((project-find-file "Find file")
-            (consult-ripgrep "Ripgrep")
+            (consult-git-grep "git grep")
             (consult-project-buffer "Buffer")
             (project-find-dir "Directory")
             (magit-project-status "Magit")
